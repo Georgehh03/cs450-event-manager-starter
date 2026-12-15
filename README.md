@@ -199,3 +199,33 @@ npm --prefix backend run db:push
 # Run the 50-event seed script:
 cd backend
 npx tsx prisma/seed.ts
+
+
+
+
+## CI/CD Setup
+
+For Individual Assignment 2, I created a GitHub Actions workflow in `.github/workflows/ci.yml` to automatically check the backend and frontend code.
+
+The workflow runs when a pull request is made to `main` or when changes are pushed to my `assignment-2/Georgehh03` branch.
+
+The pipeline:
+- Installs backend and frontend dependencies.
+- Generates the Prisma Client.
+- Runs TypeScript lint checks on the backend and frontend.
+- Runs the existing backend tests.
+- Builds the frontend application.
+
+### Failed and Successful CI Runs
+
+**Failed CI Run:** https://github.com/Georgehh03/cs450-event-manager-starter/actions/runs/49442365848
+
+I intentionally added a TypeScript error in `backend/src/eventService/index.ts` by assigning a string to a number variable. GitHub Actions detected the error and failed the backend lint check.
+
+**Successful CI Run:** https://github.com/Georgehh03/cs450-event-manager-starter/actions/runs/49443681816
+
+I removed the intentional error and pushed another commit. GitHub Actions ran again, and both the backend and frontend jobs passed.
+
+### How to Diagnose a Failed Run
+
+To investigate a failed CI run, open the GitHub repository, go to the **Actions** tab, and select the failed workflow. Click the job marked with a red X and expand the failing step to see the error message. Fix the problem locally, run the checks again, and push the corrected code to trigger another workflow run.
